@@ -1,0 +1,29 @@
+import csv
+
+# Rutas para el manejo de archivos CSV
+
+@app.route('/guardar_csv', methods=['GET', 'POST'])
+def guardar_csv():
+    if request.method == 'POST':
+        dato = request.form['dato']
+        encabezados = ['Dato']
+        
+        file_exists = os.path.exists('datos/datos.csv')
+        
+        with open('datos/datos.csv', 'a', newline='') as f:
+            writer = csv.DictWriter(f, fieldnames=encabezados)
+            if not file_exists:
+                writer.writeheader()  # Escribe los encabezados solo si el archivo no existe
+            writer.writerow({'Dato': dato})
+            
+        return redirect(url_for('leer_csv'))
+    return render_template('formulario.html', tipo_archivo='CSV')
+
+@app.route('/leer_csv')
+def leer_csv():
+    datos = []
+    if os.path.exists('datos/datos.csv'):
+        with open('datos/datos.csv', 'r') as f:
+            reader = csv.DictReader(f)
+            datos = [row for row in reader]
+    return render_template('resultado.html', tipo_archivo='CSV', datos=datos)
