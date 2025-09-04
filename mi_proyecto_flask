@@ -1,0 +1,12 @@
+/mi_proyecto_flask
+├── app.py
+├── templates/
+│   ├── base.html
+│   ├── index.html
+│   ├── formulario.html
+│   └── resultado.html
+├── static/
+│   └── styles.css
+├── datos/
+├── database/
+└── requirements.txt
